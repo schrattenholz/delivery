@@ -453,6 +453,8 @@ class DeliveryExtension extends Extension {
 	}
 	function utf8_urldecode($str) {
 		$str = preg_replace("/%u([0-9a-f]{3,4})/i","&#x\\1;",urldecode($str));
-		return html_entity_decode($str,null,'UTF-8');;
+		// 0 statt null: gleiches Verhalten wie bisher (null wurde als 0 gelesen), aber ohne
+		// Deprecation-Hinweis -- der zerstoerte im dev-Modus jede JSON-Antwort.
+		return html_entity_decode($str,0,'UTF-8');
 	} 
 }
