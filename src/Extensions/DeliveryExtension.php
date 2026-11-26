@@ -236,6 +236,9 @@ class DeliveryExtension extends Extension {
 		$personenDaten=$this->owner->getCheckoutAddress();
 		$delivery=json_decode($this->getOwner()->utf8_urldecode($data['delivery']),true);
 		$basket=$this->owner->getBasket();
+		if(!$basket){
+			return $this->owner->warenkorbAbgelaufenAntwort();
+		}
 		$deliveryType=DeliveryType::get()->filter('Type',$delivery['DeliveryType'])->First();
 		$basket->DeliveryTypeID=$deliveryType->ID;
 		$vars=new ArrayData(array("Basket"=>$basket,"Data"=>$delivery,"ReturnValues"=>$returnValues));

@@ -235,6 +235,10 @@ setPaymentMethodID($("#PaymentMethodID").val());
 		*/
 		 
 		console.log("checkoutAddress="+data);
+			if(status=='expired'){
+				window.location=object;
+				return;
+			}
 			if(status=='error'){
 					$('.messageBox .alert').html(message);
 					$('.messageBox .alert').addClass('alert-danger').css('display','block').fadeTo(100,1).delay(3000).fadeTo(100,0,function(){$(this).removeClass('alert-danger');$(this).css('display','none');});
